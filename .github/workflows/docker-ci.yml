@@ -12,6 +12,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Prepare environment
+        run: cp .env.example .env
+        
       - name: Run tests
         run: make ci
 
