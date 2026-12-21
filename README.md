@@ -6,24 +6,65 @@
 Автоматизация развертывания и обновления локального окружения с помощью Docker Compose, Github Actions (CI), Makefile
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/docker
-Как это должно работать: https://asciinema.org/a/zVrFYtslVReMsTyqEEetdWUY5
 
 ## Стек
 
-- Инструменты
+- Docker & Docker Compose
+- Node.js 26 (Fastify)
+- PostgreSQL 18
+- Caddy 2 (Reverse Proxy + TLS)
+- GitHub Actions (CI/CD)
+- Makefile
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+1. Клонируйте репозиторий и перейдите в каталог проекта:
 
 ```bash
 git clone https://github.com/DefK0rn/docker-project-74.git
 cd docker-project-74
 ```
 
+2. Подготовьте переменные окружения и установите зависимости внутри контейнера:
+
+```bash
+make setup
+```
+
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Запуск окружения для локальной разработки (приложение, база данных PostgreSQL и прокси Caddy):
+
+```bash
+make dev
+```
+
+После запуска приложение доступно по адресу **`https://localhost`** (HTTP-запросы на `http://localhost` автоматически перенаправляются на HTTPS).
+
+Запуск тестов в изолированном окружении:
+
+```bash
+make ci
+```
+
+Остановка контейнеров:
+
+```bash
+docker compose down      # остановить контейнеры с сохранением данных БД
+docker compose down -v   # остановить контейнеры и удалить тома (очистить БД)
+```
+
+## Docker Hub и отслеживание версий
+
+Готовый production-образ публикуется в Docker Hub при каждом успешном прохождении CI:
+
+- **Образ:** `defk0rn/docker-project-74`
+
+Каждый собранный образ получает два тега: `latest` и полный SHA-идентификатор коммита (`<commit-sha>`), из которого он был собран. Проверить манифест и `Digest` конкретного коммита в реестре можно командой:
+
+```bash
+docker buildx imagetools inspect defk0rn/docker-project-74:<commit-sha>
+```
 
 ---
 
