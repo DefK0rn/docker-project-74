@@ -273,7 +273,7 @@ describe("requests", () => {
       url: `/articles/${newArticle.id}`,
     });
 
-    expect(response2.statusCode).toBe(500);
+    expect(response2.statusCode).toBe(200);
   });
 
   afterAll(async () => {
