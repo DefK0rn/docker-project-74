@@ -1,6 +1,7 @@
 services:
   app:
-    build: .
-    volumes:
-      - ./app:/app
+    image: "defk0rn/docker-project-74"
+    build:
+      context: .
+      dockerfile: Dockerfile.production
     command: make test
